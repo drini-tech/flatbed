@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flatbed</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Flatbed</h1>
+    <label class="button primary" for="files">Add photos</label>
+    <input id="files" class="hidden" type="file" accept="image/*" multiple>
+    <label>Look
+      <select id="mode">
+        <option value="color">Color</option>
+        <option value="gray">Gray</option>
+        <option value="bw">Black and white</option>
+        <option value="none">Original</option>
+      </select>
+    </label>
+    <label>Page size
+      <select id="paper">
+        <option value="auto">Snap to A4 / Letter / Legal</option>
+        <option value="none">Keep the measured shape</option>
+      </select>
+    </label>
+    <button id="export" disabled>Export PDF</button>
+    <span id="status" role="status" aria-live="polite">Photos stay in this browser tab. Nothing is uploaded.</span>
+  </header>
+  <main>
+    <p id="hint">Drop photos of documents anywhere on this page, or use Add photos.</p>
+    <nav id="pages" class="hidden" aria-label="Pages"></nav>
+    <section id="editor" class="hidden">
+      <div class="pane">
+        <h2>Photo <small>drag a corner, or press 1 to 4 and use the arrow keys</small></h2>
+        <canvas id="photo" tabindex="0" aria-label="Photo with the page outline"></canvas>
+      </div>
+      <div class="pane">
+        <h2>Scan</h2>
+        <canvas id="result" aria-label="Scanned page"></canvas>
+        <p id="info"></p>
+        <div class="actions">
+          <button id="rotate">Rotate</button>
+          <button id="redetect">Find the page again</button>
+          <button id="remove">Remove page</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

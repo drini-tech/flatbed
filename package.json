@@ -1,0 +1,19 @@
+{
+  "name": "flatbed",
+  "version": "0.1.0",
+  "description": "Turn phone photos of paper into flat, clean scans and PDFs, on your own machine. No dependencies.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "flatbed": "bin/flatbed.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "bench": "node bin/flatbed.js bench",
+    "serve": "node bin/flatbed.js serve"
+  }
+}
